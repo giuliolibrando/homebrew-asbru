@@ -253,7 +253,7 @@ class AsbruCm < Formula
     app_dir = libexec/"app"
     app_dir.install "asbru-cm", "lib", "res", "utils", "LICENSE", "README.md"
     app_dir.install "vendor" if File.directory?("vendor")
-    inreplace app_dir/"asbru-cm", %r{\A#!.*perl}, "#!#{Formula["perl"].opt_bin}/perl"
+    inreplace app_dir/"asbru-cm", /\A#!.*perl/, "#!#{formula_opt_bin("perl")}/perl"
     (bin/"asbru-cm").write_env_script app_dir/"asbru-cm", PERL5LIB: ENV["PERL5LIB"]
 
     # Application bundle that starts the command above (copy it to ~/Applications)
@@ -285,7 +285,8 @@ class AsbruCm < Formula
     iconset.mkpath
     [16, 32, 128, 256, 512].each do |s|
       system "sips", "-z", s.to_s, s.to_s, app_dir/"res/asbru-logo-400.png", "--out", iconset/"icon_#{s}x#{s}.png"
-      system "sips", "-z", (s * 2).to_s, (s * 2).to_s, app_dir/"res/asbru-logo-400.png", "--out", iconset/"icon_#{s}x#{s}@2x.png"
+      d = (s * 2).to_s
+      system "sips", "-z", d, d, app_dir/"res/asbru-logo-400.png", "--out", iconset/"icon_#{s}x#{s}@2x.png"
     end
     system "iconutil", "-c", "icns", iconset, "-o", app/"Resources/asbru.icns"
   end
@@ -302,6 +303,6 @@ class AsbruCm < Formula
   test do
     assert_match "Usage:", shell_output("#{bin}/asbru-cm --help")
     ENV["PERL5LIB"] = libexec/"lib/perl5"
-    system Formula["perl"].opt_bin/"perl", "-e", "use Gtk3; use Expect; use Crypt::CBC; use YAML; print qq(ok)"
+    system formula_opt_bin("perl")/"perl", "-e", "use Gtk3; use Expect; use Crypt::CBC; use YAML; print qq(ok)"
   end
 end
