@@ -1,9 +1,9 @@
 class AsbruCm < Formula
   desc "Graphical SSH, SFTP, RDP, VNC, Telnet and FTP connection manager"
   homepage "https://github.com/giuliolibrando/asbru-cm"
-  url "https://github.com/giuliolibrando/asbru-cm/archive/refs/tags/v6.4.2-macos.1.tar.gz"
-  version "6.4.2-macos.1"
-  sha256 "cc6eb63af8ed58d6c18139bfa444a2829fabcfbbdc8825b627ce4776bc07bd44"
+  url "https://github.com/giuliolibrando/asbru-cm/archive/refs/tags/v6.4.2-macos.2.tar.gz"
+  version "6.4.2-macos.2"
+  sha256 "ba1a12038a5cee07da12c67df974951f793ba14cc44ca73c99c9e89dd8303836"
   license "GPL-3.0-or-later"
   head "https://github.com/giuliolibrando/asbru-cm.git", branch: "macos-port"
 
@@ -274,11 +274,16 @@ class AsbruCm < Formula
         <key>NSHighResolutionCapable</key><true/>
       </dict></plist>
     PLIST
+    # macOS names the application menu items ("Quit ...") after the running program file,
+    # so Perl is started through a link named after the app
+    ln_s formula_opt_bin("perl")/"perl", app/"MacOS/Ásbrú Connection Manager"
     (app/"MacOS/asbru").write <<~SH
       #!/bin/sh
-      export LANG=""
-      mkdir -p "/Library/Logs"
-      exec "#{opt_bin}/asbru-cm" "" >> "/Library/Logs/asbru-cm.log" 2>&1
+      export LANG="${LANG:-en_US.UTF-8}"
+      export PERL5LIB="#{opt_libexec}/lib/perl5"
+      mkdir -p "$HOME/Library/Logs"
+      exec >> "$HOME/Library/Logs/asbru-cm.log" 2>&1
+      exec "$(dirname "$0")/Ásbrú Connection Manager" "#{opt_libexec}/app/asbru-cm" "$@"
     SH
     chmod 0755, app/"MacOS/asbru"
     iconset = buildpath/"asbru.iconset"
