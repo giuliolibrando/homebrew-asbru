@@ -1,9 +1,9 @@
 class AsbruCm < Formula
   desc "Graphical SSH, SFTP, RDP, VNC, Telnet and FTP connection manager"
   homepage "https://github.com/giuliolibrando/asbru-cm"
-  url "https://github.com/giuliolibrando/asbru-cm/archive/refs/tags/v6.4.2-macos.2.tar.gz"
-  version "6.4.2-macos.2"
-  sha256 "ba1a12038a5cee07da12c67df974951f793ba14cc44ca73c99c9e89dd8303836"
+  url "https://github.com/giuliolibrando/asbru-cm/archive/refs/tags/v6.4.2-macos.3.tar.gz"
+  version "6.4.2-macos.3"
+  sha256 "0d7d6d06dd5fa82fdd9070c4651fb975ad7b4513642c656fab455e5085d4a9b1"
   license "GPL-3.0-or-later"
   head "https://github.com/giuliolibrando/asbru-cm.git", branch: "macos-port"
 
